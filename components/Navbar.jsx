@@ -10,6 +10,7 @@ import {
   DropdownMenuTrigger,
 } from '@radix-ui/react-dropdown-menu';
 import { ArrowRight } from 'lucide-react';
+import { FaGoogle } from 'react-icons/fa';
 import { useState, useEffect } from 'react';
 import { signIn, signOut, useSession, getProviders } from 'next-auth/react';
 
@@ -74,6 +75,7 @@ const Navbar = () => {
                     signIn(provider.id);
                   }}
                 >
+                  <FaGoogle className="text-white mr-2" />
                   Sign In
                 </Button>
               ))}
@@ -130,6 +132,7 @@ const Navbar = () => {
                     signIn(provider.id);
                   }}
                 >
+                  <FaGoogle className="text-white mr-2" />
                   Sign In
                 </Button>
               ))}
