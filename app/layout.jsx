@@ -15,6 +15,11 @@ export default function RootLayout({ children }) {
     <html lang="en">
       <body className={`${inter.className} antialiased`}>
         <Provider>
+          {/* Gradient */}
+          <div className="main">
+            <div className="gradient"></div>
+          </div>
+
           <main className="relative z-10 flex justify-center items-center flex-col max-w-7xl mx-auto sm:px-16 px-6">
             <Navbar />
             {children}

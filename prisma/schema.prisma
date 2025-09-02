@@ -15,8 +15,29 @@ datasource db {
 }
 
 model User {
-    id       String  @id @default(cuid())
-    email    String  @unique
+    id       String   @id @default(cuid())
+    email    String   @unique
     username String
     image    String?
+    Post     Post[]
+    Answer   Answer[]
+}
+
+model Post {
+    id        String   @id @default(cuid())
+    question  String
+    tag       String
+    createdAt DateTime @default(now())
+    userId    String
+    user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+    Answer    Answer[]
+}
+
+model Answer {
+    id     String @id @default(cuid())
+    answer String
+    userId String
+    postId String
+    user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+    post   Post   @relation(fields: [postId], references: [id], onDelete: Cascade)
 }

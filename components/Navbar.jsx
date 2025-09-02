@@ -15,7 +15,6 @@ import { useState, useEffect } from 'react';
 import { signIn, signOut, useSession, getProviders } from 'next-auth/react';
 
 const Navbar = () => {
-  //   const [userLoggedIn, setUserLoggedIn] = useState(true);
   const { data: session } = useSession();
   const [providers, setProviders] = useState(null);
 
@@ -28,8 +27,8 @@ const Navbar = () => {
   }, []);
 
   return (
-    <nav className="flex items-center justify-between w-full max-w-full mx-auto mb-6 p-3">
-      <Link href="/" className="font-semibold">
+    <nav className="flex items-center justify-between w-full max-w-full mx-auto mb-6 p-3 border-b">
+      <Link href="/" className="font-semibold" prefetch>
         ask<span className="text-indigo-600">mate</span>
       </Link>
 
@@ -37,6 +36,17 @@ const Navbar = () => {
       <div className="hidden sm:flex items-center gap-4">
         {session?.user ? (
           <>
+            <Link
+              href="/profile"
+              className={buttonVariants({
+                size: 'sm',
+                variant: 'ghost',
+                className: 'flex items-center',
+              })}
+              prefetch
+            >
+              My profile
+            </Link>
             <Button
               variant="ghost"
               size="sm"
@@ -46,7 +56,7 @@ const Navbar = () => {
               Sign out
             </Button>
             <Link
-              href="/create-question"
+              href="/ask-question"
               className={buttonVariants({
                 size: 'sm',
                 className: 'flex items-center',
@@ -98,6 +108,18 @@ const Navbar = () => {
             </DropdownMenuTrigger>
             <DropdownMenuContent className="w-48 p-3 shadow-sm rounded-sm flex flex-col gap-2">
               <DropdownMenuItem className="outline-0">
+                <Link
+                  href="/profile"
+                  className={buttonVariants({
+                    size: 'sm',
+                    variant: 'ghost',
+                    className: 'flex items-center',
+                  })}
+                >
+                  My profile
+                </Link>
+              </DropdownMenuItem>
+              <DropdownMenuItem className="outline-0">
                 <Button
                   variant="ghost"
                   size="sm"
@@ -109,7 +131,7 @@ const Navbar = () => {
               </DropdownMenuItem>
               <DropdownMenuItem className="outline-0">
                 <Link
-                  href="/create-question"
+                  href="/ask-question"
                   className={buttonVariants({
                     size: 'sm',
                     className: 'flex items-center gap-1',

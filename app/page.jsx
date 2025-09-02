@@ -1,5 +1,7 @@
+import Feed from '@/components/Feed';
+
 const Page = () => {
-  return <div>Page</div>;
+  return <Feed />;
 };
 
 export default Page;
